@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Modus</title>
+    <style>
+        body { font-family: Arial; background: #f4f4f9; padding: 20px; }
+        .card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        h1 { color: #333; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Dashboard Modus</h1>
+        <p>Pizza: <span id="pizza">Carregando...</span></p>
+        <p>Hamburguer: <span id="hamburguer">Carregando...</span></p>
+    </div>
+
+    <script>
+        // Função para ler o JSON gerado pelo seu robô
+        fetch('dados.json')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('pizza').innerText = data.pizza;
+                document.getElementById('hamburguer').innerText = data.hamburguer;
+            })
+            .catch(error => console.error('Erro ao ler dados:', error));
+    </script>
+</body>
+</html>
